@@ -31,7 +31,7 @@ export const useSearchBar = () => {
     updateUrl({ startDate: start, endDate: end });
   };
 
-  const searchDeboune = useCallback(
+  const searchDebounce = useCallback(
     _.debounce((value) => {
       setKeyword(value);
     }, 500),
@@ -40,7 +40,7 @@ export const useSearchBar = () => {
 
   const onChangeSearch = (event: ChangeEvent<HTMLInputElement>) => {
     setSearch(event.target.value);
-    searchDeboune(event.target.value);
+    searchDebounce(event.target.value);
   };
 
   const onClickSearch = () => {
