@@ -1,173 +1,162 @@
-# 🛣️ 여행 플랫폼 프로젝트
+# Trip Talk
 
-> 사용자 커뮤니티와 숙박 예약 시스템이 결합된 통합 여행 플랫폼<br/>
-> Next.js App Router 기반의 웹 애플리케이션<br/>
-> TypeScript와 Zod를 활용한 데이터 무결성 확보<br/>
-> 효율적인 데이터 통신을 위한 Apollo Client(GraphQL) 및 성능 최적화 적용
+여행 후기를 나누는 커뮤니티와 숙박권을 사고팔 수 있는 기능을 합친 웹 서비스입니다.
 
-<div align="center">
+- **배포**: [trip-talk-iota.vercel.app](https://trip-talk-iota.vercel.app/boards)
+- **테스트 계정**: `suzi@d.com` / `1234`
+- **기간**: 2025.10 ~ 2026.05 (이후 일부 개선)
+- **스택**: Next.js 14, TypeScript, Apollo Client(GraphQL), Zustand, React Hook Form + Zod
 
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Apollo GraphQL](https://img.shields.io/badge/Apollo%20GraphQL-311C87?style=for-the-badge&logo=apollographql&logoColor=white)
-![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-EC5990?style=for-the-badge&logo=reacthookform&logoColor=white)
+> 인프런 코드캠프 '완벽한 프론트엔드' 강의의 과제로, 강의에서 기능 요구사항과 디자인을 받아 직접 구현한 프로젝트입니다.
+> API 서버는 강의에서 제공한 GraphQL 서버를 사용했고, 프론트엔드 코드는 직접 구현했습니다.
 
-</div>
+<br>
 
-## 📷 프로젝트 소개
+## 주요 기능
 
-### 🗂️ 트립토크
+- **트립토크 게시판**: 글 작성·수정·삭제, 좋아요/싫어요, 검색, 페이지네이션
+- **댓글 / 문의**: 게시글 댓글과 숙박권 문의를 하나의 컴포넌트로 만들어 같이 사용. 스크롤을 내리면 10개씩 더 불러옴
+- **숙박권**: 등록(이미지 업로드, 주소 검색, 에디터), 목록, 상세(카카오 지도), 포인트 충전 후 구매
+- **로그인**: 회원가입, 로그인, 토큰이 만료돼도 로그인이 풀리지 않도록 자동 재발급
 
-<img width="600" alt="트립토크" src="https://github.com/user-attachments/assets/4c7ef449-14cc-47fa-bf31-0853c0d9810d" />
+<table>
+  <tr>
+    <td><img alt="트립토크" src="https://github.com/user-attachments/assets/4c7ef449-14cc-47fa-bf31-0853c0d9810d" /></td>
+    <td><img alt="게시물상세" src="https://github.com/user-attachments/assets/09bff985-ab5b-45f9-9199-a2163f8d5841" /></td>
+  </tr>
+  <tr>
+    <td><img alt="숙박권구매" src="https://github.com/user-attachments/assets/bbc6315d-b6a5-466e-b402-e60b66d27c93" /></td>
+    <td><img alt="숙박권상세" src="https://github.com/user-attachments/assets/de31df87-038e-4980-84c7-d0c4f3387ed8" /></td>
+  </tr>
+</table>
 
-- **Next.js App Router** 기반 라우팅과 레이아웃 구조로 페이지별 관심사를 분리
-- 키워드·기간 검색과 페이지네이션을 **URL 쿼리 파라미터**로 관리해 새로고침·공유 시에도 검색 상태 유지
-- **디바운싱(Debouncing)** 기반 검색으로 입력 중 불필요한 요청을 90% 줄임 ([성능 개선](#-성능-개선-검색어-debounce) 참고)
-- 여행 정보 공유를 위한 인터랙티브 커뮤니티 구현
+<details>
+<summary>화면 더 보기</summary>
 
----
+<table>
+  <tr>
+    <td><img alt="게시물등록" src="https://github.com/user-attachments/assets/b8a4fcc3-7580-4c61-99cd-8124bd4a822b" /></td>
+    <td><img alt="숙박권등록" src="https://github.com/user-attachments/assets/c850b5ca-6805-4182-974f-7222e3eca43c" /></td>
+  </tr>
+  <tr>
+    <td><img alt="마이페이지" src="https://github.com/user-attachments/assets/a8ecc306-eae1-484c-9d6c-e0771e513285" /></td>
+    <td><img alt="회원가입" src="https://github.com/user-attachments/assets/0cf75800-5e82-47fb-8ce9-b07459e0e1fa" /></td>
+  </tr>
+</table>
 
-### 📋 트립토크 - 게시물 등록/수정
+</details>
 
-<img width="600" alt="게시물등록" src="https://github.com/user-attachments/assets/b8a4fcc3-7580-4c61-99cd-8124bd4a822b" />
+<br>
 
-- **React Hook Form**으로 입력 중 불필요한 리렌더링 최소화
-- 이미지 업로드 시 `FileReader` 기반 **즉시 미리보기**를 제공해 사용자 경험(UX) 개선
-- Daum 우편번호 서비스를 모달(Parallel Route)로 연동해 주소 입력을 간편하게 처리
+## 기술 스택
 
----
+| 기술                  | 어디에 썼는지                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------- |
+| Next.js 14            | 주소 검색 창을 모달로 띄울 때 작성 중이던 글이 사라지지 않도록 Parallel Route로 분리  |
+| Apollo Client         | GraphQL 서버와 통신, 댓글 더 불러오기, 글 작성 후 목록 새로고침                       |
+| Zustand               | 로그인 토큰 저장. 컴포넌트가 아닌 곳(API 에러 처리 코드)에서도 꺼내 쓸 수 있어서 사용 |
+| React Hook Form + Zod | 회원가입·등록 폼의 입력값 관리와 유효성 검사                                          |
+| DOMPurify             | 에디터로 쓴 글을 화면에 보여줄 때 악성 스크립트 제거                                  |
+| Jest + MSW            | 숙박권 등록 테스트 1개, 토큰 재발급 테스트 3개                                        |
 
-### 💬 트립토크 - 게시물 상세/댓글
+<br>
 
-<img width="600" alt="게시물상세" src="https://github.com/user-attachments/assets/09bff985-ab5b-45f9-9199-a2163f8d5841" />
+## 폴더 구조
 
-- **Apollo Client**로 상세 데이터와 댓글 리스트를 필요한 시점에 선별 호출
-- 댓글 목록은 **무한 스크롤**(react-infinite-scroll-component)로 불러와 초기 로딩 부담 완화
-- **InMemoryCache** 활용으로 중복 요청을 줄이고, 작성·수정 후 변경 사항을 화면에 바로 반영
+```
+src
+├─ app          # 페이지 (게시판, 숙박권, 마이페이지, 로그인)
+├─ components   # 여러 페이지에서 같이 쓰는 컴포넌트 (페이지네이션, 검색창, 댓글)
+└─ commons
+   ├─ stores    # Zustand 스토어
+   ├─ settings  # Apollo 설정, 토큰 재발급 처리
+   └─ hocs      # 로그인이 필요한 페이지 막기
+```
 
----
+화면마다 UI는 `index.tsx`, 데이터 요청과 이벤트 처리는 `hook.ts`로 나눠서 작성했습니다.
 
-### 🏷️ 숙박권 구매 - 등록
+<br>
 
-<img width="600" alt="숙박권구매" src="https://github.com/user-attachments/assets/bbc6315d-b6a5-466e-b402-e60b66d27c93" />
-<img width="600" alt="숙박권등록" src="https://github.com/user-attachments/assets/c850b5ca-6805-4182-974f-7222e3eca43c" />
+## 고민하고 해결한 문제
 
-- 다양한 숙박 상품을 카드 형태 UI로 보여주고, 예약 가능 여부·검색어 기준으로 필터링
-- 주소 검색과 위치 데이터 연동으로 판매자가 등록하는 상품 정보의 정확도 향상
-- 이미지 업로드와 미리보기를 지원하는 등록 폼
+### 1. 토큰이 만료되면 요청이 실패하는 문제
 
----
+**문제**
+로그인하고 시간이 지나면 토큰이 만료돼서 글 작성 같은 요청이 실패했습니다.
 
-### 💳 숙박권 구매 - 숙박권 상세/결제
+**원인**
+인증 실패 에러를 한곳에서 처리하는 코드가 없어서, 각 요청이 그대로 실패했습니다.
 
-<img width="600" alt="숙박권상세" src="https://github.com/user-attachments/assets/de31df87-038e-4980-84c7-d0c4f3387ed8" />
+**해결**
+Apollo의 `ErrorLink`에서 "인증 실패" 에러를 받으면 토큰을 새로 받아오고, 실패했던 요청을 다시 보내도록 했습니다. 사용자는 다시 로그인하지 않아도 됩니다.
 
-- 숙박 시설 상세 정보 및 이용 수칙 안내, **Kakao 지도**로 위치 확인
-- **PortOne** 결제 연동으로 포인트를 충전하고, 포인트로 숙박권을 구매하는 프로세스 구축
+**추가 개선**
+프로젝트를 다시 살펴보다가, 여러 요청이 동시에 실패하면 토큰 재발급도 요청 수만큼 여러 번 나가는 문제를 발견했습니다.
+재발급이 이미 진행 중이면 새로 요청하지 않고 그 결과를 함께 기다리도록 바꿔서, 동시에 실패해도 재발급은 1번만 나가게 했습니다. 요청 3개가 동시에 실패하는 상황을 테스트로 재현해 재발급 요청 3회 → 1회를 확인했습니다. ([`b3782df`](https://github.com/pepper-sister/travel-platform/commit/b3782df))
 
----
+**아쉬운 점**
+요청을 보내기 전에 토큰 만료 시간을 미리 확인해서 갱신하는 방식은 아직 적용하지 못했습니다.
 
-### 📄 마이페이지
+### 2. 새로고침하면 로그인이 풀리는 문제
 
-<img width="600" alt="마이페이지" src="https://github.com/user-attachments/assets/a8ecc306-eae1-484c-9d6c-e0771e513285" />
+**문제**
+새로고침하면 로그인이 풀리고, 로그인이 필요한 페이지에서 로그인 창이 잠깐 떴다 사라졌습니다.
 
-- 내 정보, 포인트 현황, 북마크한 상품을 한눈에 확인할 수 있는 대시보드
-- 비밀번호 변경 기능 제공
-- 모바일 환경에 맞춘 반응형 레이아웃 지원
+**원인**
+토큰을 메모리에만 저장해서 새로고침하면 사라졌고, 토큰을 다시 받아오기 전에 "로그인 안 됨"으로 판단하고 있었습니다.
 
----
+**해결**
+앱이 켜질 때 토큰을 다시 받아오고, 받아오기가 끝났는지를 나타내는 값(`isLoaded`)을 따로 뒀습니다. 끝나기 전에는 화면을 그리지 않아서 로그인 창이 잘못 뜨지 않습니다.
 
-### 🪧 로그인/회원가입
+**아쉬운 점**
+토큰을 받는 동안 잠깐 빈 화면이 보입니다. 로딩 화면(스켈레톤)을 넣으면 더 좋을 것 같습니다.
 
-<img width="600" alt="회원가입" src="https://github.com/user-attachments/assets/0cf75800-5e82-47fb-8ce9-b07459e0e1fa" />
+### 3. 숙박권 상세 페이지 오류
 
-- JWT 기반 로그인: accessToken을 Bearer 헤더로 전송하고, 만료(`UNAUTHENTICATED`) 시 재발급 후 **실패한 요청을 자동 재시도**
-- **Zod & React Hook Form**을 결합한 입력 검증 체계 구축
-- `withLogin` HOC로 로그인이 필요한 페이지 접근 제어
+**문제**
+상세 설명에서 hydration 에러가 나고, 카카오 지도가 보이지 않았습니다.
 
----
+**원인**
 
-## 🛠️ 기술 스택
+- 상세 설명: DOMPurify가 브라우저에서만 동작해서 서버와 브라우저가 그린 화면이 달랐습니다.
+- 지도: 데이터 경로를 잘못 써서 좌표 값이 비어 있었습니다.
 
-| 구분        | 사용 기술                                                      |
-| ----------- | -------------------------------------------------------------- |
-| 프레임워크  | Next.js 14 (App Router), React 18, TypeScript                  |
-| 데이터 통신 | Apollo Client (GraphQL), graphql-codegen, apollo-upload-client |
-| 상태 관리   | Zustand                                                        |
-| 폼 / 검증   | React Hook Form, Zod                                           |
-| 스타일      | CSS Modules, Tailwind CSS, Ant Design, MUI                     |
-| 외부 서비스 | PortOne(결제), Kakao 지도, react-daum-postcode, Firebase       |
-| 기타 UI     | Swiper, react-quill, react-infinite-scroll-component           |
-| 테스트      | Jest, Testing Library, MSW                                     |
+**해결**
+상세 설명은 브라우저에 화면이 뜬 뒤에만 그리도록 바꾸고, 지도 좌표 경로를 고쳤습니다. ([`ed2f905`](https://github.com/pepper-sister/travel-platform/commit/ed2f905))
 
-- **Next.js (App Router)**: 파일 기반 라우팅, 중첩 레이아웃, Parallel Route(모달) 활용
-- **TypeScript**: 타입 지정을 통한 코드 품질 관리 (GraphQL 스키마에서 타입 자동 생성)
-- **Apollo Client (GraphQL)**: 선언적 데이터 요청 및 캐싱
-- **React Hook Form & Zod**: 스키마 기반 데이터 검증
+**아쉬운 점**
+상세 설명이 서버에서 만든 HTML에 들어가지 않아서 검색 노출에는 불리합니다.
 
----
+<details>
+<summary>그 밖에 고친 것</summary>
 
-## ⚡ 성능 개선: 검색어 debounce
+- **에디터 오류** ([`fcc7994`](https://github.com/pepper-sister/travel-platform/commit/fcc7994)): 에디터에 필요 없는 값까지 넘기던 것을 필요한 값만 넘기도록 수정
+- **에디터 빌드 오류**: react-quill이 서버에서 `document`에 접근해 빌드가 실패함 -> `next/dynamic`(`ssr: false`)으로 브라우저에서만 불러오도록 변경
+- **좋아요/싫어요** ([`66c05b2`](https://github.com/pepper-sister/travel-platform/commit/66c05b2)): 버튼과 숫자가 서로 바뀌어 있던 것 수정
+- **취소 버튼** ([`84785f7`](https://github.com/pepper-sister/travel-platform/commit/84785f7)): 뒤로 가기 대신 목록 페이지로 이동하도록 변경 (새로고침 후에도 정상 동작)
 
-`src/components/search-bar/hook.ts`의 `useSearchBar`에서 `_.debounce`(lodash, 500ms)로 `setKeyword` 호출을 묶어 처리합니다.
+</details>
 
-**측정 조건**: 10글자를 100ms 간격으로 입력하는 상황을 5회 반복(입력 이벤트 총 50회), 핸들러는 5ms 동기 작업으로 가정
+<br>
 
-| 항목                  | 적용 전 (일반 호출) | 적용 후 (debounce 500ms) | 개선                                |
-| --------------------- | ------------------- | ------------------------ | ----------------------------------- |
-| 핸들러 호출 횟수      | 50회                | 5회                      | **90% 감소**                        |
-| 핸들러 누적 처리 시간 | 255.1ms             | 25.0ms                   | **90.2% 감소**                      |
-| 전체 경과 시간        | 8,333ms             | 8,064ms                  | 차이 없음 (입력·대기 시간이 대부분) |
+## 그 밖에 신경 쓴 부분
 
-> 핸들러 비용(5ms)은 가정값입니다. 실제로는 `setKeyword` 이후의 재조회·리렌더 비용만큼 절감 효과가 더 커집니다. 호출 횟수 감소율은 입력 패턴에만 좌우됩니다.
+- **검색어 강조 표시**: 입력할 때마다 목록 전체가 다시 그려지지 않도록, 입력을 멈추고 0.5초 뒤에 한 번만 갱신 (디바운스). 검색 요청 자체는 검색 버튼을 눌렀을 때만 나감
+- **필요한 데이터만 요청**: 게시글 상세 페이지와 수정 페이지에서 필요한 데이터가 달라서, 페이지마다 필요한 부분만 요청하도록 쿼리를 나눔
+- **폼 코드 정리** ([`b410f16`](https://github.com/pepper-sister/travel-platform/commit/b410f16)): 폼 컴포넌트에 props 4개를 넘기던 것을 `useFormContext`로 바꿔서 props 없이 사용
+- **반응형**: 모바일·태블릿 화면 대응
 
----
+<br>
 
-## 🔧 트러블슈팅
-
-### 1. accessToken 만료 시 요청이 실패하는 문제
-
-- **문제**: accessToken이 만료되면 `UNAUTHENTICATED` 에러가 발생해 사용자가 다시 로그인해야 했습니다.
-- **해결**: Apollo `ErrorLink`에서 에러 코드를 감지해 토큰을 재발급받고, 헤더를 갱신한 뒤 **원래 요청을 재시도**하도록 구현했습니다. (`src/commons/settings/apollo-setting.tsx`)
-
-### 2. 새로고침 시 로그인 상태가 풀리는 문제
-
-- **문제**: accessToken을 메모리(Zustand)에만 두기 때문에 새로고침하면 상태가 사라졌습니다.
-- **해결**: 앱 진입 시 토큰을 재발급받아 로그인 상태를 복구하고, 완료 후 로딩 상태(`isLoaded`)를 해제해 화면 깜빡임을 방지했습니다.
-
-### 3. 검색 입력마다 요청이 발생하는 문제
-
-- **문제**: 글자를 입력할 때마다 키워드가 갱신되어 불필요한 요청이 반복되었습니다.
-- **해결**: `_.debounce`를 `useCallback`으로 감싸 리렌더링 시에도 같은 debounce 함수를 유지하고, 입력이 멈춘 뒤 500ms 후에만 반영합니다.
-
----
-
-## 🚀 설치 및 실행 방법
+## 실행 방법
 
 ```bash
-# 1. 의존성 설치
 yarn install
-
-# 2. 환경 변수 설정 (프로젝트 루트에 .env 생성)
-NEXT_PUBLIC_KAKAO_KEY=<카카오 JavaScript 키>
-
-# 3. 개발 서버 실행 → http://localhost:3000
 yarn dev
 ```
 
-| 명령어                     | 설명                          |
-| -------------------------- | ----------------------------- |
-| `yarn build && yarn start` | 프로덕션 빌드 및 실행         |
-| `yarn codegen`             | GraphQL 스키마 기반 타입 생성 |
-| `yarn test`                | Jest 테스트 실행              |
-| `yarn lint`                | ESLint 검사                   |
+프로젝트 루트에 `.env` 파일을 만들고 카카오 지도 키를 넣어야 지도가 보입니다.
 
-- API 서버는 `src/commons/settings/apollo-setting.tsx`에 설정된 GraphQL 엔드포인트를 사용합니다.
-
----
-
-### 💡 배운점
-
-- **프레임워크 학습**: Next.js App Router의 RSC/RCC 구조를 이해하고 TTI 단축 등 실제 성능 개선에 적용
-- **데이터 관리**: Zod와 TypeScript를 결합해 프론트엔드 측면에서 데이터 무결성 확보
-- **네트워크 최적화**: 디바운싱 및 GraphQL 최적화 호출을 통해 불필요한 리소스 낭비를 줄이는 설계
+```
+NEXT_PUBLIC_KAKAO_KEY=카카오_JavaScript_키
+```
