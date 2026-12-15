@@ -39,6 +39,10 @@ export default function ApolloSetting(props: IApolloSetting) {
         if (code === "UNAUTHENTICATED") {
           return new Observable((observer) => {
             getAccessToken().then((newAccessToken) => {
+              if (!newAccessToken) {
+                observer.error(error);
+                return;
+              }
               setAccessToken(newAccessToken);
               operation.setContext({
                 headers: {
