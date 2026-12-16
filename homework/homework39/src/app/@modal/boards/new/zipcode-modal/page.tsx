@@ -25,7 +25,7 @@ export default function ZipcodeModal() {
       okButtonProps={{ style: { display: "none" } }}
       cancelButtonProps={{ style: { display: "none" } }}
     >
-      <DaumPostcodeEmbed onComplete={handleComplete} />
+      <DaumPostcodeEmbed scriptUrl="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" onComplete={handleComplete} />
     </Modal>
   );
 }
