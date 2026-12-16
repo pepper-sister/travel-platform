@@ -26,6 +26,7 @@ export default function FormUI({ register, setValue, getValues, watch }: UseForm
           </div>
           <input
             {...register("password")}
+            type="password"
             className={`${styles.input__text} input__border`}
             placeholder="비밀번호를 입력해 주세요."
           />
